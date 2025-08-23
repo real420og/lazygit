@@ -1515,6 +1515,14 @@
         "openDiffTool": {
           "type": "string",
           "default": "\u003cc-t\u003e"
+        },
+        "increaseHalfScreenMainPanelSize": {
+          "type": "string",
+          "default": "\u003cf9\u003e"
+        },
+        "decreaseHalfScreenMainPanelSize": {
+          "type": "string",
+          "default": "\u003cf10\u003e"
         }
       },
       "additionalProperties": false,

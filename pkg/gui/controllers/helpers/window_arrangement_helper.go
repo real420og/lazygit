@@ -43,6 +43,8 @@ type WindowArrangementArgs struct {
 	Height int
 	// User config
 	UserConfig *config.UserConfig
+	// App state for accessing dynamic values
+	AppState types.IRepoStateAccessor
 	// Name of the currently focused window
 	CurrentWindow string
 	// Name of the current static window (meaning popups are ignored)
@@ -89,6 +91,7 @@ func (self *WindowArrangementHelper) GetWindowDimensions(informationStr string, 
 		Width:               width,
 		Height:              height,
 		UserConfig:          self.c.UserConfig(),
+		AppState:            repoState,
 		CurrentWindow:       self.windowHelper.CurrentWindow(),
 		CurrentSideWindow:   self.c.Context().CurrentSide().GetWindowName(),
 		CurrentStaticWindow: self.c.Context().CurrentStatic().GetWindowName(),
@@ -255,9 +258,16 @@ func getMidSectionWeights(args WindowArrangementArgs) (int, int) {
 	} else {
 		if args.ScreenMode == types.SCREEN_HALF {
 			if args.UserConfig.Gui.EnlargedSideViewLocation == "top" {
+				// Keep original hardcoded behavior for "top" mode
 				mainSectionWeight = sideSectionWeight * 2
 			} else {
-				mainSectionWeight = sideSectionWeight
+				// For "left" mode, use dynamic multiplier for main panel
+				multiplier := args.AppState.GetHalfScreenMainPanelMultiplier()
+				if multiplier <= 0 {
+					multiplier = 2.0 // Fallback to default if not set
+				}
+				// In left mode, main panel gets the multiplier applied to its weight
+				mainSectionWeight = int(math.Round(float64(sideSectionWeight) * multiplier))
 			}
 		} else if args.ScreenMode == types.SCREEN_FULL {
 			mainSectionWeight = 0

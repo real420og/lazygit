@@ -59,6 +59,16 @@ func (self *GlobalController) GetKeybindings(opts types.KeybindingsOpts) []*type
 			Description: self.c.Tr.PrevScreenMode,
 		},
 		{
+			Key:         opts.GetKey(opts.Config.Universal.IncreaseHalfScreenMainPanelSize),
+			Handler:     opts.Guards.NoPopupPanel(self.increaseHalfScreenMainPanelSize),
+			Description: "Increase main panel size in half screen mode",
+		},
+		{
+			Key:         opts.GetKey(opts.Config.Universal.DecreaseHalfScreenMainPanelSize),
+			Handler:     opts.Guards.NoPopupPanel(self.decreaseHalfScreenMainPanelSize),
+			Description: "Decrease main panel size in half screen mode",
+		},
+		{
 			Key:               opts.GetKey(opts.Config.Universal.Return),
 			Modifier:          gocui.ModNone,
 			Handler:           self.escape,
@@ -169,6 +179,14 @@ func (self *GlobalController) nextScreenMode() error {
 
 func (self *GlobalController) prevScreenMode() error {
 	return (&ScreenModeActions{c: self.c}).Prev()
+}
+
+func (self *GlobalController) increaseHalfScreenMainPanelSize() error {
+	return (&HalfScreenResizeActions{c: self.c}).IncreaseMainPanelSize()
+}
+
+func (self *GlobalController) decreaseHalfScreenMainPanelSize() error {
+	return (&HalfScreenResizeActions{c: self.c}).DecreaseMainPanelSize()
 }
 
 func (self *GlobalController) createOptionsMenu() error {

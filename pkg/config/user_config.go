@@ -462,6 +462,8 @@ type KeybindingUniversalConfig struct {
 	IncreaseRenameSimilarityThreshold string   `yaml:"increaseRenameSimilarityThreshold"`
 	DecreaseRenameSimilarityThreshold string   `yaml:"decreaseRenameSimilarityThreshold"`
 	OpenDiffTool                      string   `yaml:"openDiffTool"`
+	IncreaseHalfScreenMainPanelSize   string   `yaml:"increaseHalfScreenMainPanelSize"`
+	DecreaseHalfScreenMainPanelSize   string   `yaml:"decreaseHalfScreenMainPanelSize"`
 }
 
 type KeybindingStatusConfig struct {
@@ -926,6 +928,8 @@ func GetDefaultConfig() *UserConfig {
 				IncreaseRenameSimilarityThreshold: ")",
 				DecreaseRenameSimilarityThreshold: "(",
 				OpenDiffTool:                      "<c-t>",
+				DecreaseHalfScreenMainPanelSize:   "<f9>",
+				IncreaseHalfScreenMainPanelSize:   "<f10>",
 			},
 			Status: KeybindingStatusConfig{
 				CheckForUpdate:      "u",

@@ -382,6 +382,8 @@ type IRepoStateAccessor interface {
 	GetSearchState() *SearchState
 	SetSplitMainPanel(bool)
 	GetSplitMainPanel() bool
+	GetHalfScreenMainPanelMultiplier() float64
+	SetHalfScreenMainPanelMultiplier(float64)
 }
 
 // startup stages so we don't need to load everything at once

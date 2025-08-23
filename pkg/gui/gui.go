@@ -248,6 +248,9 @@ type GuiRepoState struct {
 	ScreenMode types.ScreenMode
 
 	CurrentPopupOpts *types.CreatePopupPanelOpts
+
+	// Multiplier for main panel size in half screen mode when enlargedSideViewLocation is "top"
+	HalfScreenMainPanelMultiplier float64
 }
 
 var _ types.IRepoStateAccessor = new(GuiRepoState)
@@ -298,6 +301,14 @@ func (self *GuiRepoState) SetSplitMainPanel(value bool) {
 
 func (self *GuiRepoState) GetSplitMainPanel() bool {
 	return self.SplitMainPanel
+}
+
+func (self *GuiRepoState) GetHalfScreenMainPanelMultiplier() float64 {
+	return self.HalfScreenMainPanelMultiplier
+}
+
+func (self *GuiRepoState) SetHalfScreenMainPanelMultiplier(value float64) {
+	self.HalfScreenMainPanelMultiplier = value
 }
 
 func (gui *Gui) onNewRepo(startArgs appTypes.StartArgs, contextKey types.ContextKey) error {
@@ -575,6 +586,7 @@ func (gui *Gui) resetState(startArgs appTypes.StartArgs) types.Context {
 		Contexts:          contextTree,
 		WindowViewNameMap: initialWindowViewNameMap(contextTree),
 		SearchState:       types.NewSearchState(),
+		HalfScreenMainPanelMultiplier: 2.0, // Default multiplier for half screen mode
 	}
 
 	gui.RepoStateMap[Repo(worktreePath)] = gui.State

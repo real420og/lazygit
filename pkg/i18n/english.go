@@ -899,6 +899,8 @@ type TranslationSet struct {
 	BreakingChangesTitle                     string
 	BreakingChangesMessage                   string
 	BreakingChangesByVersion                 map[string]string
+	IncreaseHalfScreenMainPanelSize       string
+	DecreaseHalfScreenMainPanelSize       string
 }
 
 type Bisect struct {
@@ -1642,7 +1644,6 @@ func EnglishTranslationSet() *TranslationSet {
 		DeleteLocalTag:                       "Delete local tag",
 		DeleteRemoteTag:                      "Delete remote tag",
 		DeleteLocalAndRemoteTag:              "Delete local and remote tag",
-		RemoteTagDeletedMessage:              "Remote tag deleted",
 		SelectRemoteTagUpstream:              "Remote from which to remove tag '{{.tagName}}':",
 		DeleteRemoteTagPrompt:                "Are you sure you want to delete the remote tag '{{.tagName}}' from '{{.upstream}}'?",
 		DeleteLocalAndRemoteTagPrompt:        "Are you sure you want to delete '{{.tagName}}' from both your machine and from '{{.upstream}}'?",
@@ -1669,6 +1670,8 @@ func EnglishTranslationSet() *TranslationSet {
 		ViewResetToUpstreamOptions:       "View upstream reset options",
 		NextScreenMode:                   "Next screen mode (normal/half/fullscreen)",
 		PrevScreenMode:                   "Prev screen mode",
+		IncreaseHalfScreenMainPanelSize:  "Increase half screen main panel size (F9)",
+		DecreaseHalfScreenMainPanelSize:  "Decrease half screen main panel size (F10)",
 		StartSearch:                      "Search the current view by text",
 		StartFilter:                      "Filter the current view by text",
 		KeybindingsLegend:                "Legend: `<c-b>` means ctrl+b, `<a-b>` means alt+b, `B` means shift+b",
@@ -1858,6 +1861,7 @@ func EnglishTranslationSet() *TranslationSet {
 		SortByDate:                               "Date",
 		SortByRecency:                            "Recency",
 		SortBasedOnReflog:                        "(based on reflog)",
+		SortOrderPrompt:                          "Sort order",
 		SortCommits:                              "Commit sort order",
 		SortCommitsTooltip:                       "Change the sort order of the commits in the commit log.\n\nThe default can be changed in the config file with the key 'git.log.sortOrder'.",
 		CantChangeContextSizeError:               "Cannot change context while in patch building mode because we were too lazy to support it when releasing the feature. If you really want it, please let us know!",
